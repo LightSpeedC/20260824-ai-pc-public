@@ -1,0 +1,377 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
+<title>ノート PC 2 型の価格・LLM・ゲーム比較 — AI PC 調査プロジェクト</title>
+<style>
+:root {
+	--navy1: #12224d;
+	--navy2: #2f5fbf;
+	--ink: #1c2330;
+	--ink-soft: #4a5568;
+	--line: #d9dfe8;
+	--code-bg: #f4f6fa;
+	--link: #1a4fa0;
+	--accent: var(--navy1);
+	--accent2: var(--navy2);
+	--soft: #f2f5fb;
+}
+/* 章は6個: 色相は 280 / 224 / 168 / 112 / 56 / 0 */
+.ch01 { --accent: hsl(280,78%,25%); --accent2: hsl(280,58%,55%); --soft: hsl(280,28%,95%); }
+.ch02 { --accent: hsl(224,78%,25%); --accent2: hsl(224,58%,55%); --soft: hsl(224,28%,95%); }
+.ch03 { --accent: hsl(168,78%,25%); --accent2: hsl(168,58%,55%); --soft: hsl(168,28%,95%); }
+.ch04 { --accent: hsl(112,78%,25%); --accent2: hsl(112,58%,55%); --soft: hsl(112,28%,95%); }
+.ch05 { --accent: hsl(56,78%,25%);  --accent2: hsl(56,58%,55%);  --soft: hsl(56,28%,95%); }
+.ch06 { --accent: hsl(0,78%,25%);   --accent2: hsl(0,58%,55%);   --soft: hsl(0,28%,95%); }
+
+* { box-sizing: border-box; }
+body {
+	margin: 0;
+	background: #fff;
+	color: var(--ink);
+	font-size: 15.5px;
+	line-height: 1.85;
+	font-family: "Segoe UI", "Yu Gothic UI", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+}
+a { color: var(--link, #1a4fa0); }
+.titlebar {
+	background: #12224d;
+	background: linear-gradient(135deg, var(--navy1), var(--navy2));
+	color: #fff;
+	padding: 34px 30px 30px;
+}
+.titlebar .inner { max-width: 1600px; margin: 0 auto; }
+.titlebar h1 { font-size: 2.05em; margin: 0 0 8px; color: #fff; line-height: 1.35; }
+.titlebar p { margin: 4px 0 0; color: #d6e2ff; background: transparent; font-size: 0.95em; }
+
+.wrap { max-width: 1600px; margin: 0 auto; padding: 0 30px 40px; }
+.homelink {
+	display: inline-flex;
+	align-items: center;
+	background: #12224d;
+	background: linear-gradient(100deg, var(--navy1), var(--navy2));
+	color: #fff;
+	text-decoration: none;
+	padding: 7px 14px;
+	border-radius: 6px;
+	box-shadow: 0 2px 9px rgba(0,0,0,0.15);
+}
+.homebar { margin: 18px 0 0; }
+
+.toc ol {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	list-style: none;
+	padding: 0;
+	margin: 22px 0 0;
+	counter-reset: toc;
+}
+.toc ol li { counter-increment: toc; margin: 0; }
+.toc ol a {
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: normal;
+	width: 310px;
+	max-width: 100%;
+	background: #12224d;
+	background: linear-gradient(100deg, var(--accent), var(--accent2));
+	color: #fff;
+	font-weight: 700;
+	text-decoration: none;
+	padding: 6px 12px;
+	border-radius: 6px;
+}
+.toc ol a::before { content: counter(toc) ". "; }
+
+section {
+	background: linear-gradient(180deg, var(--soft), #fff);
+	border: 1px solid var(--line);
+	border-radius: 10px;
+	padding: 4px 26px 26px;
+	margin: 34px 0;
+}
+section h1 {
+	background: #12224d;
+	background: linear-gradient(100deg, var(--accent), var(--accent2));
+	color: #fff;
+	font-size: 1.5em;
+	padding: 14px 20px;
+	margin: 26px 0 20px;
+	border-radius: 8px;
+	box-shadow: 0 5px 16px rgba(0,0,0,0.18);
+}
+h2 {
+	border-left: 6px solid var(--accent);
+	background: linear-gradient(90deg, var(--soft), #fff);
+	color: var(--accent);
+	font-size: 1.25em;
+	padding: 6px 12px;
+	margin: 30px 0 12px;
+}
+p { margin: 10px 0; }
+ul { margin: 10px 0; padding-left: 1.6em; }
+li { margin: 4px 0; }
+code { background: var(--code-bg); border: 1px solid var(--line); color: #17335f; padding: 0 4px; border-radius: 4px; }
+
+.tablewrap { overflow-x: auto; margin: 14px 0; }
+table {
+	border-collapse: collapse;
+	width: 100%;
+	border-radius: 8px;
+	overflow: hidden;
+	box-shadow: 0 2px 9px rgba(0,0,0,0.09);
+	font-size: 0.94em;
+}
+th {
+	background: #12224d;
+	background: linear-gradient(100deg, var(--accent), var(--accent2));
+	color: #fff;
+	text-align: left;
+	padding: 9px 12px;
+	font-weight: 700;
+	white-space: nowrap;
+}
+td {
+	padding: 9px 12px;
+	vertical-align: top;
+	border-bottom: 1px solid var(--line);
+	background: #fff;
+	color: var(--ink);
+}
+tr:nth-child(even) td { background: #fafbfe; }
+.nowrap { white-space: nowrap; }
+.num { text-align: right; white-space: nowrap; }
+
+.badge {
+	display: inline-block;
+	color: #fff;
+	padding: 2px 10px;
+	border-radius: 999px;
+	font-size: 0.84em;
+	font-weight: 700;
+	white-space: nowrap;
+}
+.b-ok { background: #1d7a3c; background: linear-gradient(100deg,#1d7a3c,#45b56c); }
+.b-ng { background: #a51f22; background: linear-gradient(100deg,#a51f22,#e05a5c); }
+.b-none { background: #5a6472; background: linear-gradient(100deg,#5a6472,#97a1ae); }
+.b-warn { background: #b8620a; background: linear-gradient(100deg,#b8620a,#f0a548); }
+
+.callout {
+	border-left: 6px solid var(--accent);
+	background: linear-gradient(180deg, var(--soft), #fff);
+	border-radius: 0 8px 8px 0;
+	padding: 12px 16px;
+	margin: 16px 0;
+	color: var(--ink);
+}
+.callout strong { color: var(--accent); background: transparent; }
+
+footer {
+	max-width: 1600px;
+	margin: 0 auto;
+	padding: 18px 30px 40px;
+	font-size: 0.95em;
+}
+</style>
+</head>
+<body>
+
+<div class="titlebar">
+	<div class="inner">
+		<h1>ノート PC 2 型の価格・LLM・ゲーム比較</h1>
+		<p class="lead">型 1 (メモリ 32GB か 64GB・NVIDIA の VRAM 8GB か 16GB・SSD 1TB) と、型 2 (統合メモリ 64GB・Ryzen + Radeon・SSD 1TB) を、国内の価格・LLM・Monster Hunter World: Iceborne の 3 点で比べる</p>
+		<p class="date">📅 作成: 2026-12-04 / 更新: 2026-12-04</p>
+	</div>
+</div>
+
+<div class="wrap">
+
+<p class="homebar"><a class="homelink" href="../../README.html" aria-label="戻る"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.4 0.8 7.3v0.9h2.1V14h4.0v-3.9h2.2V14h4.0V8.2h2.1V7.3z"/></svg></a></p>
+
+<nav class="toc">
+	<ol>
+		<li class="ch01"><a href="#ch01">条件と見方</a></li>
+		<li class="ch02"><a href="#ch02">型 1: NVIDIA ノートの価格</a></li>
+		<li class="ch03"><a href="#ch03">型 2: Ryzen 統合メモリの価格</a></li>
+		<li class="ch04"><a href="#ch04">LLM で使うなら</a></li>
+		<li class="ch05"><a href="#ch05">Iceborne が快適に動くか</a></li>
+		<li class="ch06"><a href="#ch06">選び方と出典</a></li>
+	</ol>
+</nav>
+
+<section class="ch01" id="ch01">
+<h1>条件と見方</h1>
+<div class="tablewrap">
+<table>
+<tr><th>型</th><th>条件</th></tr>
+<tr><td class="nowrap">型 1</td><td>メインメモリ 32GB か 64GB・NVIDIA GPU の VRAM が 8GB か 16GB・SSD 1TB</td></tr>
+<tr><td class="nowrap">型 2</td><td>統合メモリ 64GB・Ryzen + Radeon・SSD 1TB</td></tr>
+</table>
+</div>
+<ul>
+	<li>価格は 2026-12-04 に調べた掲載値です。ページを開いて確かめたものと、検索の要約から取ったものが混ざっていて、表ごとに書き分けています。11 月 28 日の調査値を使った箇所は、日付を書いています。店は価格.com・Amazon・楽天市場・ツクモ・ドスパラ・メーカー直販などで、機種によって見つかった店が違います。在庫と価格は数日で動きます</li>
+	<li>税込の表示を確かめた値には「税込」と書きます。書いていないものは、税込かどうかを確かめていません</li>
+	<li>LLM は Q4 以上の量子化だけを扱います。ゲームは Monster Hunter World: Iceborne (Steam 版) が快適に動くかを見ます</li>
+</ul>
+<div class="callout callout-important">
+<strong>Amazon と楽天の値は、ページを開いて確かめていません。</strong>この調査では Amazon が HTTP 503、楽天が HTTP 403 で読めず、検索の要約と価格.com の掲載から取った値だけです。表では「要約の値」と書きます。買う前に、各店のページで確かめてください。
+</div>
+</section>
+
+<section class="ch02" id="ch02">
+<h1>型 1: NVIDIA ノートの価格</h1>
+<p>GPU は VRAM 8GB の RTX 5060 と、VRAM 16GB の RTX 5080 を調べました。VRAM 8GB の RTX 5070 のノートは、この調査では取り上げていません (11 月 28 日の調査では 266,143 円の機種がありました)。</p>
+
+<h2>メモリ 32GB + VRAM 8GB</h2>
+<div class="tablewrap">
+<table>
+<tr><th>機種</th><th>CPU・GPU</th><th>価格</th><th>店・確認の状態</th></tr>
+<tr><td>ASUS Gaming V16</td><td>Core 7 240H・RTX 5060 (VRAM 8GB を製品ページで確認)</td><td class="num">299,800 円 (税込)</td><td>D-Rise (価格.com 掲載の最安)。Amazon は 325,800 円 (要約の値)</td></tr>
+<tr><td>ASUS TUF Gaming A14</td><td>Ryzen 7 260・RTX 5060 (VRAM 8GB を確認)</td><td class="num">339,800 円</td><td>楽天市場 (価格.com の要約の値。税込は推定)</td></tr>
+<tr><td>ドスパラ GALLERIA NSC7L</td><td>Core 7 240H・RTX 5060 (VRAM 8GB)</td><td class="num">356,980 円</td><td>ドスパラ。税込の表示なし</td></tr>
+<tr><td>ASUS ROG Strix G16</td><td>Ryzen 9 8940HX・RTX 5060 (VRAM 8GB を確認)</td><td class="num">363,800 円</td><td>Amazon (要約の値)。税込は推定</td></tr>
+</table>
+</div>
+
+<h2>メモリ 32GB + VRAM 16GB</h2>
+<div class="tablewrap">
+<table>
+<tr><th>機種</th><th>CPU・GPU</th><th>価格</th><th>店・確認の状態</th></tr>
+<tr><td>GIGABYTE AORUS MASTER 16</td><td>Core Ultra 9 275HX・RTX 5080</td><td class="num">459,800 円 (税込)</td><td>ツクモ。<span class="badge b-ng">完売</span> 製品ページは VRAM を 24GB と書いていて、RTX 5080 の 16GB と食い違うため、確かめられていません</td></tr>
+</table>
+</div>
+<p>この組み合わせで、VRAM 16GB を製品ページで確かめられた機種は見つかりませんでした。11 月 28 日の調査では、RTX 5080 のノート (32GB) の最安は 469,800 円でした。</p>
+
+<h2>メモリ 64GB</h2>
+<div class="tablewrap">
+<table>
+<tr><th>組</th><th>機種</th><th>価格</th><th>店・確認の状態</th></tr>
+<tr><td class="nowrap">64GB + VRAM 8GB</td><td>ドスパラ GALLERIA NSC7L (32GB の標準構成に 64GB 増設)</td><td class="num">444,980 円 (計算値)</td><td>ドスパラ。標準で 64GB の RTX 5060 機は見つからず。製品ページの基本価格 356,980 円と、64GB へのオプション価格 +88,000 円の合計。税込は不明</td></tr>
+<tr><td class="nowrap">64GB + VRAM 16GB</td><td>MSI Stealth A16 AI+ (Ryzen AI 9 HX 370・RTX 5080・VRAM 16GB を製品ページで確認)</td><td class="num">557,800 円 (税込)</td><td>ツクモ。<span class="badge b-ng">在庫なし</span></td></tr>
+<tr><td class="nowrap">64GB + VRAM 16GB</td><td>ASUS ROG Strix SCAR 18 (Core Ultra 9 275HX・RTX 5080。SSD は 2TB で、条件の 1TB より大きい構成)</td><td class="num">629,800 円</td><td>ツクモ (検索の要約の値)。<span class="badge b-ng">在庫なし</span></td></tr>
+</table>
+</div>
+<div class="callout">
+<strong>在庫のある 64GB 機は、この調査では見つかっていません。</strong>ヨドバシ・パソコン工房・マウスコンピューターとメーカー直販は、まだ調べていません。
+</div>
+</section>
+
+<section class="ch03" id="ch03">
+<h1>型 2: Ryzen 統合メモリの価格</h1>
+<p>Ryzen AI Max+ 395 (Radeon 8060S) の統合メモリ 64GB 機が対象です。メモリは CPU と GPU で共有し、帯域は約 256GB/s です。</p>
+<div class="tablewrap">
+<table>
+<tr><th>機種</th><th>CPU</th><th>価格</th><th>店・確認の状態</th></tr>
+<tr><td>ASUS ProArt PX13</td><td>Ryzen AI Max+ 395・64GB・1TB</td><td class="num">415,556 円 (税込)</td><td>価格.com の集計 (14 店。要約の値)。同じ機種で 434,000 円の掲載も出ていて、取得の時点で食い違います</td></tr>
+<tr><td>ASUS ProArt PX13</td><td>同上</td><td class="num">629,820 円 (税込)</td><td>ケーズデンキ (ページ未確認)</td></tr>
+<tr><td>ASUS ROG Flow Z13</td><td>Ryzen AI Max+ 395・64GB・1TB</td><td class="num">631,435 円</td><td>Amazon (要約の値。税込は未確認)</td></tr>
+<tr><td>HP ZBook Ultra G1a 14</td><td>Ryzen AI Max PRO 390・64GB・1TB (HP 直販の記載。128GB 構成は Max+ PRO 395 で、<a href="r261112-01-Windows-LLM-PC価格帯別.html">価格帯別比較</a> にあります)</td><td class="num">971,300 円〜 (税込)</td><td>HP 直販。構成で変わる希望販売価格</td></tr>
+</table>
+</div>
+<ul>
+	<li>64GB で最安なのは ProArt PX13 です。表の価格は、14 店の集計 (要約の値) が最安で、ケーズデンキの 629,820 円は 1 店の掲載です。ROG Flow Z13 は 13.4 型の着脱式 2-in-1 です</li>
+	<li>Framework Laptop・ThinkPad P1・HP OmniBook X Flip は、国内で 64GB 構成の価格を見つけられませんでした</li>
+	<li>価格.com で見えた 32GB の Flow Z13 (413,820 円) は、64GB ではないので表から外しました</li>
+</ul>
+</section>
+
+<section class="ch04" id="ch04">
+<h1>LLM で使うなら</h1>
+<p>量子化は Q4 以上で、速度は生成 (tok/s) の公開実測値です。実測値はどれも個人の報告で、同じ機種ではありません。</p>
+
+<h2>型 1: VRAM とメインメモリを使い分ける</h2>
+<div class="tablewrap">
+<table>
+<tr><th>構成</th><th>載るモデル</th><th>公開の実測値 (参考)</th></tr>
+<tr><td>VRAM 8GB (RTX 5060)</td><td>7〜8B の Q4 (約 5GB) は VRAM に全部載ります。gpt-oss-20b (約 13GB) は全部は載りません</td><td>ノートの実測は見つけていません</td></tr>
+<tr><td>VRAM 16GB (RTX 5080)</td><td>gpt-oss-20b (約 13GB) の重みが VRAM に載ります。長いコンテキストの KV キャッシュで、残りの約 3GB を使います</td><td>デスクトップの RTX 5080 16GB で、gpt-oss-20b (tg128) が 204.85 tok/s。ノート版は電力が低く、これより遅くなる見込みです</td></tr>
+<tr><td>メモリ 64GB</td><td>MoE の専門家の重みをメインメモリに置く方法 (<code>--n-cpu-moe</code>) で、gpt-oss-120b (約 63GB) を動かせる見込みです。OS が使う分を引くと、ほぼ上限です</td><td>デスクトップで、RTX 4070 12GB + DDR5-6000 64GB (<code>--n-cpu-moe 31</code>) が約 24〜28 tok/s、RTX 5090 + DDR5-6000 が約 30〜31 tok/s。VRAM 8GB のノートの実測は見つけていません</td></tr>
+<tr><td>メモリ 32GB</td><td>gpt-oss-120b は載りません。30B 級の MoE の Q4 は、メモリに逃がして動かせます</td><td>実測は見つけていません</td></tr>
+</table>
+</div>
+
+<h2>型 2: 統合メモリ 64GB (帯域 約 256GB/s)</h2>
+<div class="tablewrap">
+<table>
+<tr><th>モデル</th><th>載るか</th><th>公開の実測値 (128GB 機)</th></tr>
+<tr><td>Qwen3-30B-A3B (Q4)</td><td>載ります</td><td>66〜86 tok/s</td></tr>
+<tr><td>70B の dense (Q4_K_M・約 40GB)</td><td>GPU に回せる約 48GB の上限いっぱいです。長いコンテキストは取れません</td><td>4.5〜5.1 tok/s</td></tr>
+<tr><td>gpt-oss-120b (MXFP4・約 63GB)</td><td>載りません</td><td>128GB 機で 46〜53 tok/s</td></tr>
+</table>
+</div>
+<p>実測値は 128GB 機のものです。64GB 機も帯域は同じ約 256GB/s なので、載るモデルの速度は近いと考えられますが、64GB 機そのものの実測は見つけていません。</p>
+
+<div class="callout callout-important">
+<strong>120B 級を動かす見込みがあるのは、型 1 の 64GB 機と、128GB の統合メモリ機です。</strong>ただし型 1 の 64GB 機は、ノートでの実測がなく、在庫も見つかっていません。型 2 の 64GB 機は、30B 級の MoE を速く動かすのに向きます。gpt-oss-120b を載せたい場合は、<a href="r261103-01-RTX-Spark機種比較.html">RTX Spark 機種比較</a> や <a href="r261112-01-Windows-LLM-PC価格帯別.html">価格帯別比較</a> の 128GB 機を見てください。
+</div>
+</section>
+
+<section class="ch05" id="ch05">
+<h1>Iceborne が快適に動くか</h1>
+<h2>公式の動作環境</h2>
+<div class="tablewrap">
+<table>
+<tr><th>区分</th><th>GPU</th><th>メモリ</th><th>目安</th></tr>
+<tr><td class="nowrap">最低</td><td>GeForce GTX 760 / GTX 1050 / Radeon RX 560</td><td>8GB</td><td>1080p・30fps・画質「低」</td></tr>
+<tr><td class="nowrap">推奨</td><td>GeForce GTX 1060 / GTX 1650 / Radeon RX 480 / RX 570</td><td>8GB</td><td>1080p・30fps・画質「高」</td></tr>
+</table>
+</div>
+<p>出典は Steam のストアページです。要約で読んだもので、原文の逐語の確認はしていません。</p>
+
+<h2>2 つの型の見込み</h2>
+<ul>
+	<li><span class="badge b-ok">快適な見込み</span> 型 1 の RTX 5060・5070・5080 は、推奨の GTX 1060 より大きく上です。VRAM 8GB でも、Iceborne の 1080p の高画質には足ります</li>
+	<li><span class="badge b-ok">快適な見込み</span> 型 2 の Radeon 8060S は、推奨の Radeon RX 570 を上回る性能です</li>
+	<li>Iceborne そのものの、これらの GPU での実測は見つけていません。見込みは、公式の動作環境との比較からです</li>
+</ul>
+
+<h2>重い新作での実測 (参考)</h2>
+<p>Iceborne の実測が見つからないため、同じシリーズで新しい Monster Hunter Wilds の平均フレームレートを参考に載せます (Notebookcheck の値。要約で読んだもので、Iceborne との重さの比較は確かめていません)。</p>
+<div class="tablewrap">
+<table>
+<tr><th>GPU</th><th>1080p 最低</th><th>1080p 中</th><th>1080p ウルトラ (レイトレ高)</th></tr>
+<tr><td>RTX 5060 Laptop</td><td class="num">77.15 fps</td><td class="num">63 fps</td><td class="num">34.8 fps</td></tr>
+<tr><td>RTX 5070 Laptop</td><td class="num">80.1 fps</td><td class="num">74.95 fps</td><td class="num">43.2 fps</td></tr>
+<tr><td>Radeon 8060S</td><td class="num">71.1 fps</td><td class="num">61.7 fps</td><td class="num">47 fps</td></tr>
+</table>
+</div>
+<p>Wilds で 1080p・中画質が 60fps 前後です。Iceborne の実測ではないので、快適に動くというのは、公式の動作環境との比較からの見込みです。</p>
+</section>
+
+<section class="ch06" id="ch06">
+<h1>選び方と出典</h1>
+<div class="tablewrap">
+<table>
+<tr><th>重視すること</th><th>候補</th><th>理由</th></tr>
+<tr><td>いちばん安く、ゲームも LLM も動かす</td><td>型 1: ASUS Gaming V16 (299,800 円・32GB・VRAM 8GB)</td><td>Iceborne は公式の推奨を大きく上回る見込みです。LLM は 7〜8B 級を VRAM に載せる使い方です</td></tr>
+<tr><td>30B 級の MoE を速く動かす</td><td>型 2: ProArt PX13 (415,556 円〜・64GB)</td><td>統合メモリの帯域 約 256GB/s で、128GB 機の測定では 66〜86 tok/s です。Iceborne も公式の推奨を上回る見込みです</td></tr>
+<tr><td>20B 級を VRAM に載せて速く動かす</td><td>型 1: VRAM 16GB の RTX 5080 機 (32GB の GIGABYTE AORUS MASTER 16 など)</td><td>gpt-oss-20b の重みが VRAM に載ります。ただし、候補は完売か在庫なしで、VRAM の容量の確認も取れていません (2 章)</td></tr>
+<tr><td>120B 級まで試す</td><td>型 1 の 64GB 機 (見込み)。または別の 128GB 機</td><td>型 1 の 64GB 機は、ノートの実測が無く、在庫も見つかっていません。価格は 44〜63 万円台です。128GB 機は <a href="r261112-01-Windows-LLM-PC価格帯別.html">価格帯別比較</a> にあります</td></tr>
+</table>
+</div>
+
+<h2>出典</h2>
+<ul>
+	<li>価格.com: <a href="https://kakaku.com/item/K0001693874/">ASUS Gaming V16</a>・<a href="https://kakaku.com/item/K0001765841/">ASUS TUF Gaming A14</a>・<a href="https://kakaku.com/item/K0001765911/">ASUS ProArt PX13</a></li>
+	<li>ドスパラ: <a href="https://www.dospara.co.jp/TC489/MC25340.html">GALLERIA NSC7L</a></li>
+	<li>ツクモ: <a href="https://shop.tsukumo.co.jp/goods/0409090998011/">GIGABYTE AORUS MASTER 16</a>・<a href="https://shop.tsukumo.co.jp/goods/0409090024017/">MSI Stealth A16 AI+</a></li>
+	<li>HP: <a href="https://jp.ext.hp.com/product-pdp.workstations.zbook_ultra_g1a.47583-pdp/">ZBook Ultra G1a</a></li>
+	<li>Iceborne の動作環境: <a href="https://store.steampowered.com/app/1118010/Monster_Hunter_World_Iceborne/">Steam ストアページ</a></li>
+	<li>Wilds の実測: <a href="https://www.notebookcheck.net/Monster-Hunter-Wilds-Benchmark-Demanding-action-role-playing-game-hit-needs-a-dGPU.975933.0.html">Notebookcheck</a></li>
+	<li>LLM の実測値: <a href="r261128-01-普段使いPCとLLMサーバの分離.html">普段使い PC と LLM サーバを分ける構成の比較</a> の 5 章</li>
+</ul>
+</section>
+
+<footer>
+<a class="homelink" href="../../README.html" aria-label="戻る"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.4 0.8 7.3v0.9h2.1V14h4.0v-3.9h2.2V14h4.0V8.2h2.1V7.3z"/></svg></a>
+</footer>
+
+</div>
+</body>
+</html>
