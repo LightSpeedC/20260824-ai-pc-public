@@ -186,7 +186,7 @@ footer {
 	<div class="inner">
 		<h1>普段使い PC と LLM サーバを分ける構成の比較</h1>
 		<p class="lead">普段使いのノート PC と、LLM を動かすミニ PC を分ける形を、1 台で済ませる形と比べる。ゲーム用ノート・Ryzen AI Max のミニ PC・MoE をメインメモリに置く推論 (llama.cpp・Strata) を含め、Q4 以上の公開実測値で見る</p>
-		<p class="date">📅 作成: 2026-11-28 / 更新: 2026-11-28</p>
+		<p class="date">📅 作成: 2026-11-28 / 更新: 2026-12-04</p>
 	</div>
 </div>
 
@@ -331,8 +331,9 @@ footer {
 <h2>Strata</h2>
 <p>Strata (Niko1221/Strata・MIT) は、MoE の専門家の重みをメインメモリや SSD に置き、使う分だけ GPU へ運ぶ推論エンジンです。</p>
 <ul>
-	<li>動くモデルは Qwen の MoE と DeepSeek に限られます。gpt-oss は対象外です</li>
-	<li>バックエンドは CUDA・HIP・SYCL (Linux の Intel Arc だけ)・Metal です</li>
+	<li>動くモデルは Qwen の MoE が中心で、gpt-oss は対象外です。DeepSeek が動くのは 0.2.13 までで、0.2.14 以降は外れています (<a href="https://github.com/Niko1221/Strata/issues/5375">#5375</a>)</li>
+	<li>配布物は Windows (x64)・Linux (x86_64)・macOS (arm64) 向けがあります。バックエンドは CUDA・HIP・SYCL・Metal で、Intel Arc と DGX Spark は Linux だけです</li>
+	<li>WSL2 では、RTX 5090 で動いた報告があります (<a href="https://github.com/Niko1221/Strata/issues/5552">#5552</a>)。AMD は GPU が見つからない報告 (<a href="https://github.com/Niko1221/Strata/issues/3982">#3982</a>)、Intel Arc は未解決の不具合 (<a href="https://github.com/Niko1221/Strata/issues/4881">#4881</a>) があります。NVIDIA と AMD は Windows 版がそのまま使えるので、WSL を選ぶ理由は限られます</li>
 	<li>0.2.x で作りが大きく動いており、版ごとに使い方が変わります</li>
 	<li>Q4 以上でほかの人が測った値は、Strix Halo のノートで Qwen3.8-Flash-Next UD-IQ4_XS が 42〜59 tok/s、V100 で約 28〜33 tok/s です</li>
 </ul>
